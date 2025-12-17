@@ -4,24 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediFlow - Telemedicine System</title>
-    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* --- DESIGN SYSTEM --- */
         :root {
-            --primary: #0F766E; /* Deep Teal from your images */
+            --primary: #0F766E;
             --primary-dark: #0d5f58;
-            --accent: #10B981; /* Success Green */
+            --accent: #10B981;
             --bg-gradient: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
             --glass-bg: rgba(255, 255, 255, 0.85);
             --glass-border: rgba(255, 255, 255, 0.9);
             --text-dark: #111827;
             --text-gray: #6B7280;
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -30,73 +26,52 @@
             background: #e0f2fe;
             background-image: radial-gradient(at 0% 0%, hsla(168,76%,85%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(189,64%,88%,1) 0, transparent 50%);
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            display: flex; justify-content: center; align-items: center; overflow: hidden;
         }
 
-        /* --- MOBILE CONTAINER --- */
         #app {
-            width: 100%;
-            max-width: 414px; /* iPhone Width */
-            height: 100vh;
-            background: rgba(255,255,255,0.4);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            position: relative;
-            overflow-y: auto;
-            overflow-x: hidden;
-            box-shadow: var(--shadow-lg);
+            width: 100%; max-width: 414px; height: 100vh;
+            background: rgba(255,255,255,0.4); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            position: relative; overflow-y: auto; overflow-x: hidden; box-shadow: var(--shadow-lg);
         }
 
-        @media (min-width: 450px) {
-            #app { height: 90vh; border-radius: 40px; border: 4px solid rgba(255,255,255,0.5); }
-        }
+        @media (min-width: 450px) { #app { height: 90vh; border-radius: 40px; border: 4px solid rgba(255,255,255,0.5); } }
 
-        /* --- UI COMPONENTS --- */
+        /* UI Elements */
         .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 16px;
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 24px; margin-bottom: 16px;
             transition: transform 0.2s ease;
         }
-
         .glass-card:active { transform: scale(0.98); }
 
         .btn-primary {
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(to right, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            border-radius: 18px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 20px -5px rgba(15, 118, 110, 0.4);
-            transition: 0.3s;
+            width: 100%; padding: 18px; background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white; border: none; border-radius: 18px; font-size: 16px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 10px 20px -5px rgba(15, 118, 110, 0.4); transition: 0.3s;
         }
         .btn-primary:hover { transform: translateY(-2px); }
 
         .btn-outline {
-            width: 100%; padding: 16px;
-            background: transparent; border: 2px solid var(--primary);
+            width: 100%; padding: 16px; background: transparent; border: 2px solid var(--primary);
             color: var(--primary); font-weight: 700; border-radius: 18px; cursor: pointer;
         }
 
-        input, select, textarea {
-            width: 100%; padding: 16px;
-            border: 1px solid #e5e7eb; border-radius: 16px;
-            background: rgba(255,255,255,0.9);
-            margin-bottom: 16px; font-size: 15px; outline: none;
+        .btn-toggle {
+            flex: 1; padding: 12px; border-radius: 12px; border: 1px solid #ddd;
+            background: #f9fafb; color: #aaa; cursor: pointer; font-weight: 600;
         }
-        input:focus { border-color: var(--primary); ring: 2px solid var(--primary); }
+        .btn-toggle.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.3);
+        }
 
-        /* --- UTILITY --- */
+        input, select, textarea {
+            width: 100%; padding: 16px; border: 1px solid #e5e7eb; border-radius: 16px;
+            background: rgba(255,255,255,0.9); margin-bottom: 16px; font-size: 15px; outline: none;
+        }
+        input:focus { border-color: var(--primary); }
+
         .hidden { display: none !important; }
         .flex-center { display: flex; justify-content: center; align-items: center; }
         .flex-between { display: flex; justify-content: space-between; align-items: center; }
@@ -107,25 +82,17 @@
         .header { padding: 20px 0; display: flex; align-items: center; justify-content: space-between; }
         .back-btn { font-size: 22px; color: var(--text-dark); cursor: pointer; padding: 10px; margin-left: -10px; }
 
-        /* --- SECTIONS --- */
         section { padding: 24px; min-height: 100%; display: none; flex-direction: column; animation: fadeUp 0.4s ease forwards; }
         section.active { display: flex; }
-        
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- DASHBOARD GRID --- */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .dash-btn {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             padding: 30px 10px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.6);
         }
-        .dash-btn:hover { background: white; }
         .dash-icon { font-size: 36px; color: var(--primary); margin-bottom: 15px; }
 
-        /* --- LIST ITEMS --- */
         .list-item { display: flex; align-items: center; cursor: pointer; }
         .icon-box {
             width: 50px; height: 50px; border-radius: 14px; background: #e0f2f1;
@@ -133,27 +100,21 @@
             color: var(--primary); font-size: 24px; margin-right: 16px;
         }
 
-        /* --- DOCTOR AVATAR --- */
-        .avatar-lg { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid white; box-shadow: var(--shadow-sm); margin-right: 16px; }
+        .avatar-lg { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-right: 16px; }
         .avatar-sm { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
 
-        /* --- QUEUE & STATUS --- */
         .queue-big { font-size: 60px; font-weight: 800; color: var(--primary); text-align: center; margin: 10px 0; }
-        
-        /* --- PROGRESS BAR --- */
         .progress-container { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin: 15px 0; }
         .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.8s ease; }
 
-        /* --- MODAL (Incoming Call) --- */
         #modal-call {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px);
             z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center;
         }
-        .pulse-img { border-radius: 50%; border: 4px solid var(--accent); padding: 5px; animation: pulse 1.5s infinite; }
+        .pulse-img { border-radius: 50%; border: 4px solid var(--accent); padding: 5px; animation: pulse 1.5s infinite; object-fit: cover;}
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 100% { box-shadow: 0 0 0 40px rgba(0,0,0,0); } }
 
-        /* --- VIDEO CALL --- */
         #video-screen { padding: 0; position: relative; background: #000; }
         .video-bg { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
         .video-ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -162,10 +123,8 @@
         .c-btn { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; color: white; font-size: 20px; cursor: pointer; }
         .btn-end { background: #ef4444; }
 
-        /* --- EMPTY STATES --- */
         .empty-state { text-align: center; padding: 50px 20px; opacity: 0.6; }
         .empty-state i { font-size: 60px; margin-bottom: 20px; color: var(--text-gray); }
-
     </style>
 </head>
 <body>
@@ -175,15 +134,15 @@
     <!-- 1. LOGIN -->
     <section id="login" class="active">
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <div style="width: 80px; height: 80px; background: #e0f2f1; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
-                <i class="fa-solid fa-plus" style="font-size: 40px; color: var(--primary);"></i>
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 40px;">
+                <div style="width: 50px; height: 50px; background: #e0f2f1; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                    <i class="fa-solid fa-plus" style="font-size: 28px; color: var(--primary);"></i>
+                </div>
+                <h1 style="color: var(--primary); margin: 0; letter-spacing: -1px; font-size: 32px;">MEDIFLOW</h1>
             </div>
-            <h1 style="color: var(--primary); margin-bottom: 10px; letter-spacing: -1px;">MEDIFLOW</h1>
             <p class="text-sm" style="margin-bottom: 40px;">Patient Telehealth Portal</p>
-            
             <input type="email" placeholder="Email Address" value="patient@email.com">
             <input type="password" placeholder="Password" value="123456">
-            
             <button class="btn-primary" onclick="nav('dashboard')">SECURE LOGIN</button>
             <p class="text-sm" style="margin-top: 20px;">Don't have an account? <b class="text-teal" onclick="nav('register')">Sign Up</b></p>
         </div>
@@ -244,27 +203,26 @@
             </div>
             <i class="fa-solid fa-chevron-right text-teal"></i>
         </div>
+
+        <button class="btn-outline" style="margin-top: 20px; border-color: #ef4444; color: #ef4444;" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Log Out
+        </button>
     </section>
 
     <!-- 4. DEPT SELECT -->
     <section id="dept-select">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('dashboard')"></i><h3>Select Department</h3><div></div></div>
         <input type="text" placeholder="Search specialist...">
-        
-        <div id="dept-container">
-            <!-- Populated by JS -->
-        </div>
+        <div id="dept-container"></div>
     </section>
 
     <!-- 5. DOCTOR LIST -->
     <section id="doc-list">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('dept-select')"></i><h3 id="dept-title">Specialists</h3><div></div></div>
-        <div id="doc-container">
-            <!-- Populated by JS -->
-        </div>
+        <div id="doc-container"></div>
     </section>
 
-    <!-- 6. TRIAGE (Appt Details) -->
+    <!-- 6. TRIAGE -->
     <section id="triage">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('doc-list')"></i><h3>Appointment Details</h3><div></div></div>
         
@@ -284,13 +242,13 @@
         <div class="glass-card">
             <label class="text-sm">Visit Type</label>
             <select><option>Initial Consultation</option><option>Follow Up</option></select>
-            
             <label class="text-sm">Chief Complaint</label>
             <input type="text" placeholder="e.g. High fever, cough...">
             
             <div class="flex-between">
                 <span class="text-sm font-bold">Is this an Emergency?</span>
-                <i class="fa-solid fa-toggle-off" style="font-size: 30px; color: #d1d5db;"></i>
+                <!-- EMERGENCY TOGGLE FIXED -->
+                <i id="emergency-toggle" class="fa-solid fa-toggle-off" style="font-size: 30px; color: #d1d5db; cursor: pointer;" onclick="toggleEmergency()"></i>
             </div>
         </div>
 
@@ -300,40 +258,34 @@
     <!-- 7. QUEUE STATUS -->
     <section id="queue">
         <div class="header"><h3>Current Status</h3></div>
-        
         <div class="glass-card" style="text-align: center; padding: 40px 20px;">
             <div class="text-sm">Your Turn Number</div>
             <div class="queue-big"># A-04</div>
         </div>
-
         <div class="glass-card">
             <div class="flex-between"><span class="text-sm">3 Patients Ahead</span><span class="font-bold">75%</span></div>
             <div class="progress-container"><div class="progress-bar" style="width: 75%;"></div></div>
             <div class="text-sm" style="text-align: right;">Est. Wait: 15 Mins</div>
         </div>
-
         <div class="glass-card">
             <div class="text-sm">Waiting for:</div>
             <div class="font-bold text-teal" id="queue-doc-name">Dr. Name</div>
             <div class="text-sm" id="queue-dept">General Medicine</div>
         </div>
-
         <button class="btn-outline" style="border-color: #ef4444; color: #ef4444; margin-top: auto;" onclick="nav('dashboard')">Cancel & Leave Queue</button>
     </section>
 
     <!-- 8. VIDEO CALL -->
     <section id="video-screen">
-        <img src="https://t3.ftcdn.net/jpg/02/60/04/09/360_F_260040900_oO6YW1sHTnKxby4GcjCvtypUCWjnXVg5.jpg" class="video-bg">
+        <img id="video-bg-img" src="" class="video-bg">
         <div class="video-ui">
             <div class="glass-card" style="background: rgba(0,0,0,0.4); border: none; color: white; display: flex; justify-content: space-between;">
                 <span id="video-doc-name">Dr. Maria Santos</span>
                 <span><span style="color: #ef4444;">●</span> 05:23</span>
             </div>
-            
             <div class="pip">
                 <img src="https://ui-avatars.com/api/?name=Me" style="width:100%; height:100%; object-fit: cover;">
             </div>
-
             <div class="control-bar">
                 <div class="c-btn"><i class="fa-solid fa-microphone-slash"></i></div>
                 <div class="c-btn"><i class="fa-solid fa-video"></i></div>
@@ -356,8 +308,8 @@
                 <i class="fa-solid fa-circle-check text-teal"></i>
             </div>
             <div style="margin-top: 15px; display: flex; gap: 10px;">
-                <button style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #ddd; background: #f9fafb; color: #aaa;">Pickup</button>
-                <button style="flex: 1; padding: 10px; border-radius: 10px; background: var(--primary); color: white; border: none;">Home Delivery</button>
+                <button id="btn-pickup" class="btn-toggle" onclick="setDelivery(false)">Pickup</button>
+                <button id="btn-delivery" class="btn-toggle active" onclick="setDelivery(true)">Home Delivery</button>
             </div>
         </div>
 
@@ -365,15 +317,17 @@
             <h4 style="margin-bottom: 15px;">Billing Summary</h4>
             <div class="flex-between" style="margin-bottom: 8px;"><span class="text-sm">Consultation Fee</span><span class="font-bold" id="bill-consult">₱ 800.00</span></div>
             <div class="flex-between" style="margin-bottom: 8px;"><span class="text-sm">Medications</span><span class="font-bold">₱ 500.00</span></div>
-            <div class="flex-between" style="margin-bottom: 15px;"><span class="text-sm">Delivery</span><span class="font-bold">₱ 50.00</span></div>
+            <div class="flex-between" style="margin-bottom: 15px;" id="row-delivery">
+                <span class="text-sm">Delivery Fee</span><span class="font-bold">₱ 50.00</span>
+            </div>
             <div style="height: 1px; background: #ddd; margin-bottom: 15px;"></div>
             <div class="flex-between"><span class="font-bold">Total Due</span><span class="font-bold text-teal" style="font-size: 18px;" id="bill-total">₱ 1,350.00</span></div>
         </div>
 
-        <button class="btn-primary" onclick="doPayment()">PAY & ARRANGE DELIVERY</button>
+        <button class="btn-primary" onclick="doPayment()">PAY & ARRANGE</button>
     </section>
 
-    <!-- 10. SUCCESS / TRACKING -->
+    <!-- 10. SUCCESS -->
     <section id="success">
         <div style="text-align: center; padding-top: 40px;">
             <i class="fa-solid fa-shield-halved text-teal" style="font-size: 60px; margin-bottom: 20px;"></i>
@@ -382,10 +336,10 @@
 
             <div class="glass-card" style="margin-top: 40px; background: #ecfeff; border-color: #cffafe;">
                 <div style="position: relative; height: 100px; margin-bottom: 20px;">
-                    <!-- Map Visualization -->
                     <div style="position: absolute; top: 40%; left: 10%;"><i class="fa-solid fa-shop text-teal" style="font-size: 24px;"></i></div>
                     <div style="position: absolute; top: 40%; right: 10%;"><i class="fa-solid fa-house text-dark" style="font-size: 24px;"></i></div>
                     <div style="position: absolute; top: 48%; left: 15%; width: 70%; height: 2px; background: #cbd5e1;"></div>
+                    
                     <div id="rider" style="position: absolute; top: 30%; left: 15%; transition: left 3s ease;">
                         <i class="fa-solid fa-motorcycle" style="font-size: 30px; color: var(--accent);"></i>
                     </div>
@@ -395,19 +349,12 @@
             </div>
 
             <button class="btn-outline" onclick="nav('dashboard')">RETURN TO DASHBOARD</button>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECONDARY: BILLING -->
+    <!-- SECONDARY SCREENS -->
     <section id="billing">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('dashboard')"></i><h3>My Bills</h3><div></div></div>
-        
-        <div id="bill-empty" class="empty-state">
-            <i class="fa-solid fa-receipt"></i>
-            <h3>No Pending Bills</h3>
-            <p class="text-sm">You have no outstanding balance.</p>
-        </div>
-
+        <div id="bill-empty" class="empty-state"><i class="fa-solid fa-receipt"></i><h3>No Pending Bills</h3><p class="text-sm">You have no outstanding balance.</p></div>
         <div id="bill-filled" class="hidden">
             <div class="glass-card" style="background: linear-gradient(135deg, #0F766E, #115e59); color: white;">
                 <span style="opacity: 0.8; font-size: 13px;">Total Paid</span>
@@ -417,27 +364,17 @@
             <div class="glass-card list-item">
                 <div class="icon-box"><i class="fa-solid fa-video"></i></div>
                 <div><div class="font-bold">Teleconsultation</div><div class="text-sm">Dr. Santos</div></div>
-                <div class="font-bold" style="margin-left: auto;">₱ 800.00</div>
+                <div class="font-bold" style="margin-left: auto;">Paid</div>
             </div>
         </div>
     </section>
 
-    <!-- SECONDARY: MEDS -->
     <section id="meds">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('dashboard')"></i><h3>My Medications</h3><div></div></div>
-        
-        <div id="meds-empty" class="empty-state">
-            <i class="fa-solid fa-prescription-bottle-medical"></i>
-            <h3>No Active Orders</h3>
-            <p class="text-sm">Prescriptions will appear here after consultation.</p>
-        </div>
-
+        <div id="meds-empty" class="empty-state"><i class="fa-solid fa-prescription-bottle-medical"></i><h3>No Active Orders</h3><p class="text-sm">Prescriptions will appear here after consultation.</p></div>
         <div id="meds-filled" class="hidden">
             <div class="glass-card">
-                <div class="flex-between">
-                    <span class="font-bold text-teal">Order #8842</span>
-                    <span class="text-sm">Arriving Soon</span>
-                </div>
+                <div class="flex-between"><span class="font-bold text-teal">Order #8842</span><span class="text-sm">Arriving Soon</span></div>
                 <div class="progress-container"><div class="progress-bar" style="width: 80%;"></div></div>
                 <p class="text-sm"><i class="fa-solid fa-location-dot"></i> Rider is near your area</p>
             </div>
@@ -448,33 +385,20 @@
         </div>
     </section>
 
-    <!-- SECONDARY: HISTORY -->
     <section id="history">
         <div class="header"><i class="fa-solid fa-arrow-left back-btn" onclick="nav('dashboard')"></i><h3>History</h3><div></div></div>
-        
-        <div id="hist-empty" class="empty-state">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <h3>No History</h3>
-            <p class="text-sm">Your past consultations will appear here.</p>
-        </div>
-
+        <div id="hist-empty" class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><h3>No History</h3><p class="text-sm">Your past consultations will appear here.</p></div>
         <div id="hist-filled" class="hidden">
             <div class="glass-card list-item">
                 <img id="hist-img" src="" class="avatar-lg" style="width: 50px; height: 50px;">
-                <div>
-                    <div class="font-bold" id="hist-doc">Dr. Name</div>
-                    <div class="text-sm">Video Consultation</div>
-                    <div class="text-sm text-teal font-bold">Completed</div>
-                </div>
+                <div><div class="font-bold" id="hist-doc">Dr. Name</div><div class="text-sm">Video Consultation</div><div class="text-sm text-teal font-bold">Completed</div></div>
             </div>
         </div>
     </section>
 
-    <!-- INCOMING CALL MODAL -->
+    <!-- MODAL -->
     <div id="modal-call">
-        <div class="pulse-img">
-            <img id="call-img" src="" style="width: 100px; height: 100px; border-radius: 50%;">
-        </div>
+        <div class="pulse-img"><img id="call-img" src="" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;"></div>
         <h2 style="color: white; margin-top: 20px;">Incoming Call...</h2>
         <p style="color: rgba(255,255,255,0.7); margin-bottom: 40px;">Video Consultation Ready</p>
         <div class="flex-center" style="gap: 20px;">
@@ -486,14 +410,13 @@
 </div>
 
 <script>
-    // --- DATA ---
+    // DATA
     const depts = [
         { id: 'genmed', name: 'General Medicine', icon: 'fa-stethoscope' },
         { id: 'cardio', name: 'Cardiology', icon: 'fa-heart-pulse' },
         { id: 'pedia', name: 'Pediatrics', icon: 'fa-baby' },
         { id: 'dental', name: 'Dental Care', icon: 'fa-tooth' }
     ];
-
     const doctors = {
         'genmed': [
             { name: "Dr. Maria Santos", role: "Internal Medicine", price: 800, img: "https://img.freepik.com/free-photo/pleased-young-female-doctor-wearing-medical-robe-stethoscope-around-neck-standing-with-closed-posture_409827-254.jpg" },
@@ -510,15 +433,10 @@
         ]
     };
 
-    // --- STATE ---
-    let state = {
-        user: "Patient",
-        selectedDoc: null,
-        transactionComplete: false
-    };
+    // STATE
+    let state = { user: "Patient", selectedDoc: null, transactionComplete: false, isDelivery: true, isEmergency: false };
 
-    // --- INIT ---
-    // Populate Departments
+    // INIT
     const deptContainer = document.getElementById('dept-container');
     depts.forEach(d => {
         deptContainer.innerHTML += `
@@ -529,33 +447,26 @@
         </div>`;
     });
 
-    // --- NAVIGATION ---
+    // FUNCTIONS
     function nav(id) {
         document.querySelectorAll('section').forEach(el => el.classList.remove('active'));
         document.getElementById('modal-call').style.display = 'none';
-        
-        // Check secondary screens logic
-        if (['billing', 'meds', 'history'].includes(id)) {
-            toggleEmptyState(id);
-        }
-        
+        if (['billing', 'meds', 'history'].includes(id)) toggleEmptyState(id);
         document.getElementById(id).classList.add('active');
     }
+
+    function logout() { nav('login'); }
 
     function toggleEmptyState(id) {
         const empty = document.getElementById(id === 'billing' ? 'bill-empty' : id === 'meds' ? 'meds-empty' : 'hist-empty');
         const filled = document.getElementById(id === 'billing' ? 'bill-filled' : id === 'meds' ? 'meds-filled' : 'hist-filled');
-        
         if (state.transactionComplete) {
-            empty.classList.add('hidden');
-            filled.classList.remove('hidden');
+            empty.classList.add('hidden'); filled.classList.remove('hidden');
         } else {
-            empty.classList.remove('hidden');
-            filled.classList.add('hidden');
+            empty.classList.remove('hidden'); filled.classList.add('hidden');
         }
     }
 
-    // --- LOGIC ---
     function doRegister() {
         const name = document.getElementById('reg-name').value;
         if(name) state.user = name;
@@ -567,10 +478,7 @@
         document.getElementById('dept-title').innerText = title;
         const container = document.getElementById('doc-container');
         container.innerHTML = '';
-        
         doctors[type].forEach(doc => {
-            // Note: Storing data in onclick. In a real app, use IDs.
-            // Using a closure approach for simplicity in one file
             const el = document.createElement('div');
             el.className = 'glass-card list-item';
             el.onclick = () => selectDoctor(doc);
@@ -592,47 +500,78 @@
 
     function selectDoctor(doc) {
         state.selectedDoc = doc;
-        // Populate Triage
         document.getElementById('triage-img').src = doc.img;
         document.getElementById('triage-name').innerText = doc.name;
-        // Populate Checkout
-        document.getElementById('bill-consult').innerText = "₱ " + doc.price + ".00";
-        document.getElementById('bill-total').innerText = "₱ " + (doc.price + 550) + ".00"; // + Meds & Delivery
-        document.getElementById('hist-bill-total').innerText = "₱ " + (doc.price + 550) + ".00";
-        // Populate Queue
         document.getElementById('queue-doc-name').innerText = doc.name;
-        // Populate Call
         document.getElementById('call-img').src = doc.img;
+        document.getElementById('video-bg-img').src = doc.img; 
         document.getElementById('video-doc-name').innerText = doc.name;
-        // Populate History
         document.getElementById('hist-doc').innerText = doc.name;
         document.getElementById('hist-img').src = doc.img;
         
+        setDelivery(true);
+        // Reset Emergency
+        state.isEmergency = false;
+        const btn = document.getElementById('emergency-toggle');
+        btn.className = 'fa-solid fa-toggle-off';
+        btn.style.color = '#d1d5db';
         nav('triage');
+    }
+
+    function toggleEmergency() {
+        state.isEmergency = !state.isEmergency;
+        const btn = document.getElementById('emergency-toggle');
+        if(state.isEmergency) {
+            btn.className = 'fa-solid fa-toggle-on';
+            btn.style.color = '#ef4444';
+        } else {
+            btn.className = 'fa-solid fa-toggle-off';
+            btn.style.color = '#d1d5db';
+        }
     }
 
     function joinQueue() {
         nav('queue');
-        setTimeout(() => {
-            document.getElementById('modal-call').style.display = 'flex';
-        }, 3500); // 3.5s wait simulation
+        setTimeout(() => { document.getElementById('modal-call').style.display = 'flex'; }, 3500);
+    }
+
+    function setDelivery(isDelivery) {
+        state.isDelivery = isDelivery;
+        const docPrice = state.selectedDoc.price;
+        const medPrice = 500;
+        const deliveryFee = isDelivery ? 50 : 0;
+        const total = docPrice + medPrice + deliveryFee;
+
+        document.getElementById('btn-delivery').className = isDelivery ? 'btn-toggle active' : 'btn-toggle';
+        document.getElementById('btn-pickup').className = !isDelivery ? 'btn-toggle active' : 'btn-toggle';
+        
+        const deliveryRow = document.getElementById('row-delivery');
+        deliveryRow.innerHTML = `<span class="text-sm">Delivery Fee</span><span class="font-bold">₱ ${deliveryFee}.00</span>`;
+
+        document.getElementById('bill-consult').innerText = "₱ " + docPrice + ".00";
+        document.getElementById('bill-total').innerText = "₱ " + total + ".00";
+        document.getElementById('hist-bill-total').innerText = "₱ " + total + ".00";
     }
 
     function doPayment() {
         state.transactionComplete = true;
         nav('success');
         
-        // Animate Rider
         const rider = document.getElementById('rider');
         const txt = document.getElementById('track-txt');
         const eta = document.getElementById('track-eta');
         
-        setTimeout(() => { rider.style.left = "40%"; txt.innerText = "Picking up Meds..."; }, 1000);
-        setTimeout(() => { rider.style.left = "60%"; txt.innerText = "Rider on the way"; eta.innerText = "ETA: 15 Mins"; }, 3000);
-        setTimeout(() => { rider.style.left = "80%"; txt.innerText = "Arriving..."; eta.innerText = "ETA: 2 Mins"; }, 5000);
+        if (state.isDelivery) {
+            rider.classList.remove('hidden');
+            setTimeout(() => { rider.style.left = "40%"; txt.innerText = "Picking up Meds..."; }, 1000);
+            setTimeout(() => { rider.style.left = "60%"; txt.innerText = "Rider on the way"; eta.innerText = "ETA: 15 Mins"; }, 3000);
+            setTimeout(() => { rider.style.left = "80%"; txt.innerText = "Arriving..."; eta.innerText = "ETA: 2 Mins"; }, 5000);
+        } else {
+            rider.classList.add('hidden');
+            txt.innerText = "Order Confirmed";
+            eta.innerText = "Ready for Pickup at Branch";
+        }
     }
-
 </script>
-
 </body>
 </html>
