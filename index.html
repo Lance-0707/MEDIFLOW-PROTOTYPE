@@ -115,36 +115,19 @@
         .pulse-img { border-radius: 50%; border: 4px solid var(--accent); padding: 5px; animation: pulse 1.5s infinite; object-fit: cover;}
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 100% { box-shadow: 0 0 0 40px rgba(0,0,0,0); } }
 
-        /* FIXED VIDEO SCREEN CSS */
         #video-screen { 
-            padding: 0 !important; /* Force 0 Padding */
-            position: absolute; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            background: #000; 
-            z-index: 50;
-            overflow: hidden;
+            padding: 0 !important;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #000; z-index: 50; overflow: hidden;
         }
         .video-bg { 
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; /* Forces image to cover screen */
-            opacity: 0.9; 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            object-fit: cover; opacity: 0.9; 
         }
         .video-ui { 
-            position: absolute; 
-            top: 0; left: 0; 
-            width: 100%; height: 100%; 
-            padding: 20px; 
-            display: flex; flex-direction: column; justify-content: space-between; 
-            z-index: 60;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            padding: 20px; display: flex; flex-direction: column; justify-content: space-between; z-index: 60;
         }
-        
         .pip { width: 90px; height: 120px; background: #333; border-radius: 12px; position: absolute; top: 80px; right: 20px; border: 2px solid white; overflow: hidden; }
         .control-bar { display: flex; justify-content: center; gap: 20px; padding-bottom: 30px; }
         .c-btn { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; color: white; font-size: 20px; cursor: pointer; }
@@ -161,15 +144,12 @@
     <!-- 1. LOGIN -->
     <section id="login" class="active">
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            
-            <!-- FIXED LOGO ALIGNMENT -->
             <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 40px; width: 100%;">
                 <div style="width: 50px; height: 50px; background: #e0f2f1; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
                     <i class="fa-solid fa-plus" style="font-size: 28px; color: var(--primary);"></i>
                 </div>
                 <h1 style="color: var(--primary); margin: 0; letter-spacing: -1px; font-size: 32px;">MEDIFLOW</h1>
             </div>
-
             <p class="text-sm" style="margin-bottom: 40px;">Patient Telehealth Portal</p>
             <input type="email" placeholder="Email Address" value="patient@email.com">
             <input type="password" placeholder="Password" value="123456">
@@ -287,21 +267,26 @@
     <!-- 7. QUEUE STATUS -->
     <section id="queue">
         <div class="header"><h3>Current Status</h3></div>
+        
         <div class="glass-card" style="text-align: center; padding: 40px 20px;">
             <div class="text-sm">Your Turn Number</div>
             <div class="queue-big"># A-04</div>
         </div>
+
         <div class="glass-card">
             <div class="flex-between"><span class="text-sm">3 Patients Ahead</span><span class="font-bold">75%</span></div>
             <div class="progress-container"><div class="progress-bar" style="width: 75%;"></div></div>
             <div class="text-sm" style="text-align: right;">Est. Wait: 15 Mins</div>
         </div>
+
         <div class="glass-card">
             <div class="text-sm">Waiting for:</div>
             <div class="font-bold text-teal" id="queue-doc-name">Dr. Name</div>
             <div class="text-sm" id="queue-dept">General Medicine</div>
         </div>
-        <button class="btn-outline" style="border-color: #ef4444; color: #ef4444; margin-top: auto;" onclick="nav('dashboard')">Cancel & Leave Queue</button>
+
+        <!-- FIXED: CANCEL BUTTON NOW STOPS THE CALL -->
+        <button class="btn-outline" style="border-color: #ef4444; color: #ef4444; margin-top: auto;" onclick="cancelQueue()">Cancel & Leave Queue</button>
     </section>
 
     <!-- 8. VIDEO CALL -->
@@ -464,6 +449,7 @@
 
     // STATE
     let state = { user: "Patient", selectedDoc: null, transactionComplete: false, isDelivery: true, isEmergency: false };
+    let callTimer = null; // FIXED: Variable to store timer
 
     // INIT
     const deptContainer = document.getElementById('dept-container');
@@ -560,7 +546,16 @@
 
     function joinQueue() {
         nav('queue');
-        setTimeout(() => { document.getElementById('modal-call').style.display = 'flex'; }, 3500);
+        // FIXED: Store timer in global var
+        callTimer = setTimeout(() => { 
+            document.getElementById('modal-call').style.display = 'flex'; 
+        }, 3500);
+    }
+
+    // FIXED: Cancel function stops the call
+    function cancelQueue() {
+        if(callTimer) clearTimeout(callTimer);
+        nav('dashboard');
     }
 
     function setDelivery(isDelivery) {
