@@ -143,18 +143,24 @@
 
     <!-- 1. LOGIN -->
     <section id="login" class="active">
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 40px; width: 100%;">
-                <div style="width: 50px; height: 50px; background: #e0f2f1; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
-                    <i class="fa-solid fa-plus" style="font-size: 28px; color: var(--primary);"></i>
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
+            <div style="background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 40px 25px; border-radius: 20px; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 30px;">
+                    <i class="fa-solid fa-plus" style="font-size: 32px; color: #1e3a4c; -webkit-text-stroke: 2px #1e3a4c;"></i>
+                    <h1 style="color: #1e3a4c; margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">MEDIFLOW</h1>
                 </div>
-                <h1 style="color: var(--primary); margin: 0; letter-spacing: -1px; font-size: 32px;">MEDIFLOW</h1>
+                <div style="text-align: left;">
+                    <input type="email" placeholder="Email Address" value="patient@email.com" 
+                        style="border: 2px solid #93c5fd; background: #e5e7eb; padding: 15px; border-radius: 8px; color: #64748b; font-weight: 500;">
+                    <input type="password" placeholder="Password" value="123456" 
+                        style="border: 2px solid #93c5fd; background: #e5e7eb; padding: 15px; border-radius: 8px; color: #64748b; font-weight: 500;">
+                </div>
+                <button class="btn-primary" onclick="nav('dashboard')" 
+                    style="background: #2d6a76; border-radius: 8px; margin-top: 10px; padding: 15px; font-size: 16px; box-shadow: none;">
+                    Secure Login
+                </button>
+                <p class="text-sm" style="margin-top: 20px; color: #94a3b8;">Don't have an account? <span style="color: #2d6a76; font-weight: bold; cursor: pointer;" onclick="nav('register')">Sign Up</span></p>
             </div>
-            <p class="text-sm" style="margin-bottom: 40px;">Patient Telehealth Portal</p>
-            <input type="email" placeholder="Email Address" value="patient@email.com">
-            <input type="password" placeholder="Password" value="123456">
-            <button class="btn-primary" onclick="nav('dashboard')">SECURE LOGIN</button>
-            <p class="text-sm" style="margin-top: 20px;">Don't have an account? <b class="text-teal" onclick="nav('register')">Sign Up</b></p>
         </div>
     </section>
 
@@ -267,25 +273,20 @@
     <!-- 7. QUEUE STATUS -->
     <section id="queue">
         <div class="header"><h3>Current Status</h3></div>
-        
         <div class="glass-card" style="text-align: center; padding: 40px 20px;">
             <div class="text-sm">Your Turn Number</div>
             <div class="queue-big"># A-04</div>
         </div>
-
         <div class="glass-card">
             <div class="flex-between"><span class="text-sm">3 Patients Ahead</span><span class="font-bold">75%</span></div>
             <div class="progress-container"><div class="progress-bar" style="width: 75%;"></div></div>
             <div class="text-sm" style="text-align: right;">Est. Wait: 15 Mins</div>
         </div>
-
         <div class="glass-card">
             <div class="text-sm">Waiting for:</div>
             <div class="font-bold text-teal" id="queue-doc-name">Dr. Name</div>
             <div class="text-sm" id="queue-dept">General Medicine</div>
         </div>
-
-        <!-- FIXED: CANCEL BUTTON NOW STOPS THE CALL -->
         <button class="btn-outline" style="border-color: #ef4444; color: #ef4444; margin-top: auto;" onclick="cancelQueue()">Cancel & Leave Queue</button>
     </section>
 
@@ -431,25 +432,34 @@
         { id: 'pedia', name: 'Pediatrics', icon: 'fa-baby' },
         { id: 'dental', name: 'Dental Care', icon: 'fa-tooth' }
     ];
+    
+    // UPDATED DOCTOR LIST WITH NEW IMAGES
     const doctors = {
         'genmed': [
-            { name: "Dr. Maria Santos", role: "Internal Medicine", price: 800, img: "https://img.freepik.com/free-photo/pleased-young-female-doctor-wearing-medical-robe-stethoscope-around-neck-standing-with-closed-posture_409827-254.jpg" },
-            { name: "Dr. Gabriel Cruz", role: "General Practitioner", price: 700, img: "https://img.freepik.com/free-photo/smiling-doctor-with-strethoscope-isolated-grey_651396-974.jpg" }
+            { name: "Dr. Maria Santos", role: "Diplomate, Internal Medicine", price: 800, img: "https://i.imgur.com/PAGK0vX.jpeg" },
+            { name: "Dr. James Anderson", role: "General Practitioner, MD", price: 750, img: "https://i.imgur.com/xGn6pQu.jpeg" },
+            { name: "Dr. Akira Gomez", role: "Family Medicine Specialist", price: 900, img: "https://i.imgur.com/Vd1TXFX.jpeg" }
         ],
         'cardio': [
-            { name: "Dr. Antonio Garcia", role: "Interventional Cardiology", price: 1200, img: "https://img.freepik.com/free-photo/portrait-smiling-handsome-male-doctor-man_171337-5055.jpg" }
+            { name: "Dr. Antonio Garcia", role: "Interventional Cardiology", price: 1200, img: "https://i.imgur.com/QLSpNya.jpeg" },
+            { name: "Dr. Jennifer Wu", role: "Clinical Cardiologist, MD", price: 1300, img: "https://i.imgur.com/fDdWZrz.jpeg" },
+            { name: "Dr. Kim So-yoon", role: "Heart Failure Specialist", price: 1500, img: "https://i.imgur.com/lxIyHlc.jpeg" }
         ],
         'pedia': [
-            { name: "Dr. Elena Reyes", role: "Child Development", price: 900, img: "https://img.freepik.com/free-photo/young-woman-doctor-white-coat-looking-camera-smiling-confidently_141793-105260.jpg" }
+            { name: "Dr. Elena Reyes", role: "Pediatric Child Development", price: 900, img: "https://i.imgur.com/ItdIzQk.jpeg" },
+            { name: "Dr. Thomas Miller", role: "Pediatric Surgeon, MD", price: 1100, img: "https://i.imgur.com/DvQmR0V.jpeg" },
+            { name: "Dr. Yuki Fernandez", role: "Pediatric Allergist", price: 950, img: "https://i.imgur.com/BmJktwx.jpeg" }
         ],
         'dental': [
-            { name: "Dr. Ramon Bautista", role: "Orthodontics", price: 1000, img: "https://img.freepik.com/free-photo/portrait-male-nurse-hospital_23-2150796323.jpg" }
+            { name: "Dr. Ramon Bautista", role: "Orthodontics, DMD", price: 1000, img: "https://i.imgur.com/97LzXfr.jpeg" },
+            { name: "Dr. Alice Park", role: "Cosmetic Dentistry", price: 1200, img: "https://i.imgur.com/a0QQrlv.jpeg" },
+            { name: "Dr. John Smith", role: "Oral & Maxillofacial Surgery", price: 1400, img: "https://i.imgur.com/Izg66gw.jpeg" }
         ]
     };
 
     // STATE
     let state = { user: "Patient", selectedDoc: null, transactionComplete: false, isDelivery: true, isEmergency: false };
-    let callTimer = null; // FIXED: Variable to store timer
+    let callTimer = null;
 
     // INIT
     const deptContainer = document.getElementById('dept-container');
@@ -546,13 +556,11 @@
 
     function joinQueue() {
         nav('queue');
-        // FIXED: Store timer in global var
         callTimer = setTimeout(() => { 
             document.getElementById('modal-call').style.display = 'flex'; 
         }, 3500);
     }
 
-    // FIXED: Cancel function stops the call
     function cancelQueue() {
         if(callTimer) clearTimeout(callTimer);
         nav('dashboard');
