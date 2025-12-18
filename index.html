@@ -251,7 +251,7 @@
         <div class="glass-card" style="background: #fff7ed; border-color: #ffedd5;">
             <div class="flex-between">
                 <span class="text-sm"><i class="fa-regular fa-clock"></i> Current Wait Time</span>
-                <span class="font-bold" style="color: #ea580c;">Approx 20 mins</span>
+                <span class="font-bold" style="color: #ea580c;">Approx 3 mins</span>
             </div>
         </div>
 
@@ -278,9 +278,13 @@
             <div class="queue-big"># A-04</div>
         </div>
         <div class="glass-card">
-            <div class="flex-between"><span class="text-sm">3 Patients Ahead</span><span class="font-bold">75%</span></div>
-            <div class="progress-container"><div class="progress-bar" style="width: 75%;"></div></div>
-            <div class="text-sm" style="text-align: right;">Est. Wait: 15 Mins</div>
+            <div class="flex-between">
+                <span class="text-sm">You are <b>2nd</b> in Queue</span>
+                <span class="font-bold">90%</span>
+            </div>
+            <!-- Progress Bar nearly full -->
+            <div class="progress-container"><div class="progress-bar" style="width: 90%;"></div></div>
+            <div class="text-sm" style="text-align: right;">Est. Wait: <b>1 Min</b></div>
         </div>
         <div class="glass-card">
             <div class="text-sm">Waiting for:</div>
@@ -322,6 +326,11 @@
                 <span class="font-bold">E-Prescription #8842</span>
                 <i class="fa-solid fa-circle-check text-teal"></i>
             </div>
+            
+            <div id="checkout-meds-list" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                <!-- DYNAMIC MEDS GO HERE -->
+            </div>
+
             <div style="margin-top: 15px; display: flex; gap: 10px;">
                 <button id="btn-pickup" class="btn-toggle" onclick="setDelivery(false)">Pickup</button>
                 <button id="btn-delivery" class="btn-toggle active" onclick="setDelivery(true)">Home Delivery</button>
@@ -331,12 +340,12 @@
         <div class="glass-card">
             <h4 style="margin-bottom: 15px;">Billing Summary</h4>
             <div class="flex-between" style="margin-bottom: 8px;"><span class="text-sm">Consultation Fee</span><span class="font-bold" id="bill-consult">₱ 800.00</span></div>
-            <div class="flex-between" style="margin-bottom: 8px;"><span class="text-sm">Medications</span><span class="font-bold">₱ 500.00</span></div>
+            <div class="flex-between" style="margin-bottom: 8px;"><span class="text-sm">Medications</span><span class="font-bold" id="bill-meds-total">₱ 0.00</span></div>
             <div class="flex-between" style="margin-bottom: 15px;" id="row-delivery">
                 <span class="text-sm">Delivery Fee</span><span class="font-bold">₱ 50.00</span>
             </div>
             <div style="height: 1px; background: #ddd; margin-bottom: 15px;"></div>
-            <div class="flex-between"><span class="font-bold">Total Due</span><span class="font-bold text-teal" style="font-size: 18px;" id="bill-total">₱ 1,350.00</span></div>
+            <div class="flex-between"><span class="font-bold">Total Due</span><span class="font-bold text-teal" style="font-size: 18px;" id="bill-total">₱ 0.00</span></div>
         </div>
 
         <button class="btn-primary" onclick="doPayment()">PAY & ARRANGE</button>
@@ -373,7 +382,7 @@
         <div id="bill-filled" class="hidden">
             <div class="glass-card" style="background: linear-gradient(135deg, #0F766E, #115e59); color: white;">
                 <span style="opacity: 0.8; font-size: 13px;">Total Paid</span>
-                <h1 style="margin-top: 5px;" id="hist-bill-total">₱ 1,350.00</h1>
+                <h1 style="margin-top: 5px;" id="hist-bill-total">₱ 0.00</h1>
                 <span style="opacity: 0.8; font-size: 12px;">Paid via G-Cash • Just Now</span>
             </div>
             <div class="glass-card list-item">
@@ -393,10 +402,9 @@
                 <div class="progress-container"><div class="progress-bar" style="width: 80%;"></div></div>
                 <p class="text-sm"><i class="fa-solid fa-location-dot"></i> Rider is near your area</p>
             </div>
-            <div class="glass-card list-item">
-                <div class="icon-box"><i class="fa-solid fa-capsules"></i></div>
-                <div><div class="font-bold">Amoxicillin 500mg</div><div class="text-sm">21 Capsules</div></div>
-            </div>
+            
+            <!-- DYNAMIC MEDS HISTORY GO HERE -->
+            <div id="meds-history-list"></div>
         </div>
     </section>
 
@@ -425,7 +433,26 @@
 </div>
 
 <script>
-    // DATA
+    // DATA - MEDICATION DATABASE (NEW)
+    const departmentMeds = {
+        'genmed': [
+            { name: "Amoxicillin 500mg", qty: "21 Caps", price: 315 },
+            { name: "Paracetamol 500mg", qty: "10 Tabs", price: 50 }
+        ],
+        'cardio': [
+            { name: "Atorvastatin 20mg", qty: "30 Tabs", price: 900 },
+            { name: "Aspirin 80mg", qty: "30 Tabs", price: 150 }
+        ],
+        'pedia': [
+            { name: "Kids Paracetamol Syrup", qty: "1 Bottle", price: 120 },
+            { name: "Multivitamins Syrup", qty: "1 Bottle", price: 250 }
+        ],
+        'dental': [
+            { name: "Ibuprofen 400mg", qty: "15 Tabs", price: 150 },
+            { name: "Mouthwash", qty: "1 Bottle", price: 280 }
+        ]
+    };
+
     const depts = [
         { id: 'genmed', name: 'General Medicine', icon: 'fa-stethoscope' },
         { id: 'cardio', name: 'Cardiology', icon: 'fa-heart-pulse' },
@@ -433,27 +460,26 @@
         { id: 'dental', name: 'Dental Care', icon: 'fa-tooth' }
     ];
     
-    // UPDATED DOCTOR LIST WITH NEW IMAGES
     const doctors = {
         'genmed': [
-            { name: "Dr. Maria Santos", role: "Diplomate, Internal Medicine", price: 800, img: "https://i.imgur.com/PAGK0vX.jpeg" },
-            { name: "Dr. James Anderson", role: "General Practitioner, MD", price: 750, img: "https://i.imgur.com/xGn6pQu.jpeg" },
-            { name: "Dr. Akira Gomez", role: "Family Medicine Specialist", price: 900, img: "https://i.imgur.com/Vd1TXFX.jpeg" }
+            { name: "Dr. Maria Santos", role: "Diplomate, Internal Medicine", price: 800, img: "https://i.imgur.com/PAGK0vX.jpeg", dept: 'genmed' },
+            { name: "Dr. James Anderson", role: "General Practitioner, MD", price: 750, img: "https://i.imgur.com/xGn6pQu.jpeg", dept: 'genmed' },
+            { name: "Dr. Akira Gomez", role: "Family Medicine Specialist", price: 900, img: "https://i.imgur.com/Vd1TXFX.jpeg", dept: 'genmed' }
         ],
         'cardio': [
-            { name: "Dr. Antonio Garcia", role: "Interventional Cardiology", price: 1200, img: "https://i.imgur.com/QLSpNya.jpeg" },
-            { name: "Dr. Jennifer Wu", role: "Clinical Cardiologist, MD", price: 1300, img: "https://i.imgur.com/fDdWZrz.jpeg" },
-            { name: "Dr. Kim So-yoon", role: "Heart Failure Specialist", price: 1500, img: "https://i.imgur.com/lxIyHlc.jpeg" }
+            { name: "Dr. Antonio Garcia", role: "Interventional Cardiology", price: 1200, img: "https://i.imgur.com/QLSpNya.jpeg", dept: 'cardio' },
+            { name: "Dr. Jennifer Wu", role: "Clinical Cardiologist, MD", price: 1300, img: "https://i.imgur.com/fDdWZrz.jpeg", dept: 'cardio' },
+            { name: "Dr. Kim So-yoon", role: "Heart Failure Specialist", price: 1500, img: "https://i.imgur.com/lxIyHlc.jpeg", dept: 'cardio' }
         ],
         'pedia': [
-            { name: "Dr. Elena Reyes", role: "Pediatric Child Development", price: 900, img: "https://i.imgur.com/ItdIzQk.jpeg" },
-            { name: "Dr. Thomas Miller", role: "Pediatric Surgeon, MD", price: 1100, img: "https://i.imgur.com/DvQmR0V.jpeg" },
-            { name: "Dr. Yuki Fernandez", role: "Pediatric Allergist", price: 950, img: "https://i.imgur.com/BmJktwx.jpeg" }
+            { name: "Dr. Elena Reyes", role: "Pediatric Child Development", price: 900, img: "https://i.imgur.com/ItdIzQk.jpeg", dept: 'pedia' },
+            { name: "Dr. Thomas Miller", role: "Pediatric Surgeon, MD", price: 1100, img: "https://i.imgur.com/DvQmR0V.jpeg", dept: 'pedia' },
+            { name: "Dr. Yuki Fernandez", role: "Pediatric Allergist", price: 950, img: "https://i.imgur.com/BmJktwx.jpeg", dept: 'pedia' }
         ],
         'dental': [
-            { name: "Dr. Ramon Bautista", role: "Orthodontics, DMD", price: 1000, img: "https://i.imgur.com/97LzXfr.jpeg" },
-            { name: "Dr. Alice Park", role: "Cosmetic Dentistry", price: 1200, img: "https://i.imgur.com/a0QQrlv.jpeg" },
-            { name: "Dr. John Smith", role: "Oral & Maxillofacial Surgery", price: 1400, img: "https://i.imgur.com/Izg66gw.jpeg" }
+            { name: "Dr. Ramon Bautista", role: "Orthodontics, DMD", price: 1000, img: "https://i.imgur.com/97LzXfr.jpeg", dept: 'dental' },
+            { name: "Dr. Alice Park", role: "Cosmetic Dentistry", price: 1200, img: "https://i.imgur.com/a0QQrlv.jpeg", dept: 'dental' },
+            { name: "Dr. John Smith", role: "Oral & Maxillofacial Surgery", price: 1400, img: "https://i.imgur.com/Izg66gw.jpeg", dept: 'dental' }
         ]
     };
 
@@ -558,7 +584,7 @@
         nav('queue');
         callTimer = setTimeout(() => { 
             document.getElementById('modal-call').style.display = 'flex'; 
-        }, 3500);
+        }, 4000); // 4 Seconds wait to simulate "1 Min" fast forward
     }
 
     function cancelQueue() {
@@ -566,20 +592,50 @@
         nav('dashboard');
     }
 
+    // HELPER: Generate HTML for Meds List
+    function renderMedsHTML(meds) {
+        return meds.map(m => `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span class="text-sm">${m.name} (${m.qty})</span>
+                <span class="font-bold">₱ ${m.price}.00</span>
+            </div>
+        `).join('');
+    }
+
+    function renderMedsHistory(meds) {
+        return meds.map(m => `
+            <div class="glass-card list-item">
+                <div class="icon-box"><i class="fa-solid fa-capsules"></i></div>
+                <div><div class="font-bold">${m.name}</div><div class="text-sm">${m.qty}</div></div>
+            </div>
+        `).join('');
+    }
+
     function setDelivery(isDelivery) {
         state.isDelivery = isDelivery;
         const docPrice = state.selectedDoc.price;
-        const medPrice = 500;
+        const meds = departmentMeds[state.selectedDoc.dept]; // Get Meds for Dept
+        
+        // Calculate Meds Total
+        const medsTotal = meds.reduce((sum, item) => sum + item.price, 0);
+        
         const deliveryFee = isDelivery ? 50 : 0;
-        const total = docPrice + medPrice + deliveryFee;
+        const total = docPrice + medsTotal + deliveryFee;
 
+        // UI Toggles
         document.getElementById('btn-delivery').className = isDelivery ? 'btn-toggle active' : 'btn-toggle';
         document.getElementById('btn-pickup').className = !isDelivery ? 'btn-toggle active' : 'btn-toggle';
         
+        // Inject Meds List
+        document.getElementById('checkout-meds-list').innerHTML = renderMedsHTML(meds);
+        document.getElementById('meds-history-list').innerHTML = renderMedsHistory(meds);
+
+        // Update Totals
         const deliveryRow = document.getElementById('row-delivery');
         deliveryRow.innerHTML = `<span class="text-sm">Delivery Fee</span><span class="font-bold">₱ ${deliveryFee}.00</span>`;
 
         document.getElementById('bill-consult').innerText = "₱ " + docPrice + ".00";
+        document.getElementById('bill-meds-total').innerText = "₱ " + medsTotal + ".00";
         document.getElementById('bill-total').innerText = "₱ " + total + ".00";
         document.getElementById('hist-bill-total').innerText = "₱ " + total + ".00";
     }
